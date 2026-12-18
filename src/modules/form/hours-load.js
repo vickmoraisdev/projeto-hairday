@@ -1,5 +1,5 @@
 import dayjs from "dayjs"
-
+import { hoursClick } from "./hours-click.js"
 import {openingHours} from "../../utils/opening-hours.js"
 
 const hours = document.getElementById("hours")
@@ -36,6 +36,9 @@ export function hoursLoad({ date }){
         }
         hours.append(li)
     })
+
+    // Adiciona o evento de click nos horários disponíveis
+    hoursClick()
 }
 
 function hourHeaderAdd(title){
