@@ -4,6 +4,9 @@ import {openingHours} from "../../utils/opening-hours.js"
 
 const hours = document.getElementById("hours")
 export function hoursLoad({ date }){
+    //Limpa a lista de horários
+    hours.innerHTML = ""
+    
     const opening = openingHours.map((hour) => {
 
         // Recupera somente a hora.
