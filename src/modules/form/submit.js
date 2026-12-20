@@ -1,5 +1,7 @@
 import dayjs from "dayjs"
 
+import { scheduleNew } from "../../services/schedule-new.js"
+
 const form = document.querySelector('form')
 const clientName = document.getElementById('client')
 const selectedDate = document.getElementById('date')
@@ -12,7 +14,7 @@ selectedDate.value = inputToday
 // Define a data (mín)ima, para não correr o risco de alguém agendar uma data que já passou
 selectedDate.min = inputToday
 
-form.onsubmit = (event) => {
+form.onsubmit = async (event) => {
     // Previne a página de recarregar ao enviar.
     event.preventDefault()
 
@@ -39,7 +41,7 @@ form.onsubmit = (event) => {
         
         // Gera um ID
         const id = new Date().getTime()
-        console.log({
+        scheduleNew({
             name,
             id,
             when,
