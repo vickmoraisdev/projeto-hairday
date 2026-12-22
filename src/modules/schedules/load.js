@@ -10,7 +10,6 @@ export async function schedulesDay(){
 
     // Busca na API os agendamentos
     const dailySchedules = await scheduleFetchByDay({date})
-    console.log(dailySchedules)
 
     // Exibe os agendamentos
     schedulesShow({dailySchedules})
